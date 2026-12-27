@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,567 +6,530 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
 <title>Royal Ludo King</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 
-:root {
-  --gold:#d8ad55;
-  --gold2:#ffdf91;
-  --dark:#080d18;
-  --panel:#111b2c;
-  --red:#fa464d;
-  --green:#20bd83;
-  --yellow:#f6c747;
-  --blue:#398df6;
+:root{
+ --gold:#e3bd70;--gold2:#ffe5a6;
+ --bg:#080d18;--panel:#121d30;
+ --red:#f14d59;--green:#19b985;
+ --yellow:#f4c747;--blue:#438cf5;
 }
-
 *{box-sizing:border-box}
-
 body{
- margin:0;
+ margin:0;color:#fff;font-family:Poppins,sans-serif;
+ background:radial-gradient(ellipse at top,#263955,#101a2c 48%,#060a12 100%);
  min-height:100vh;
- background:
- radial-gradient(ellipse at top,#263650 0%,#101a2b 45%,#060a12 100%);
- color:white;
- font-family:Poppins,sans-serif;
- text-align:center;
 }
-
-header{
- padding:25px 12px 15px;
-}
-
-.crown{
- font-size:35px;
- filter:drop-shadow(0 0 12px #e5b653);
-}
-
+button,select{font:inherit}
+button{cursor:pointer}
+header{text-align:center;padding:22px 10px 14px}
+.crown{font-size:34px;filter:drop-shadow(0 0 12px #e3bd70)}
 h1{
- margin:5px 0;
- font-family:Cinzel,serif;
- font-size:clamp(27px,6vw,44px);
- letter-spacing:3px;
- color:var(--gold2);
- text-shadow:0 2px 20px #b8863670;
+ font:800 clamp(27px,6vw,43px) Cinzel,serif;
+ color:var(--gold2);letter-spacing:2px;margin:4px 0;
+ text-shadow:0 0 22px #d6a64a55
 }
-
-.subtitle{
- color:#b7c0d1;
- font-size:11px;
- letter-spacing:4px;
+.tagline{font-size:10px;letter-spacing:4px;color:#aebbd0}
+.goldline{
+ width:170px;height:2px;margin:15px auto;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent)
 }
-
-.gold-line{
- width:150px;
- height:2px;
- background:linear-gradient(90deg,transparent,var(--gold),transparent);
- margin:15px auto;
-}
-
-.container{
- width:min(100%,650px);
- margin:auto;
- padding:10px 15px 30px;
-}
-
+.app{width:min(100%,680px);margin:auto;padding:0 12px 25px}
 .panel{
- background:linear-gradient(145deg,#18263b,#0d1524);
- border:1px solid #bd944a66;
- border-radius:18px;
- padding:15px;
- box-shadow:0 12px 35px #0007,inset 0 1px #ffffff12;
- margin-bottom:15px;
+ background:linear-gradient(145deg,#1b2a40,#10192a);
+ border:1px solid #d7ae5a55;border-radius:17px;
+ padding:14px;margin-bottom:13px;
+ box-shadow:0 12px 30px #0005,inset 0 1px #ffffff12;
 }
-
-.players{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
+.section-title{
+ color:var(--gold2);font-size:12px;
+ letter-spacing:1.5px;font-weight:700;margin-bottom:10px
 }
-
-.player{
- padding:10px 4px;
- border-radius:12px;
- border:1px solid #ffffff20;
- background:#ffffff08;
- font-size:11px;
- color:#c6ccda;
+.settings{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
 }
-
-.player.active{
- border:1px solid var(--gold);
- background:#d6a94c18;
- box-shadow:0 0 15px #d6a94c25;
- color:var(--gold2);
+label{display:block;text-align:left;color:#aebbd0;font-size:10px;margin-bottom:5px}
+select{
+ width:100%;padding:11px 9px;border-radius:9px;
+ background:#0b1423;color:white;border:1px solid #d7ae5a66;
+ outline:none;font-size:12px
 }
-
-.dot{
- width:17px;
- height:17px;
- display:block;
- margin:0 auto 5px;
- border-radius:50%;
-}
-
-.red{background:var(--red)}
-.green{background:var(--green)}
-.yellow{background:var(--yellow)}
-.blue{background:var(--blue)}
-
-.board-wrap{
- padding:10px;
- border:2px solid var(--gold);
- border-radius:17px;
- background:#111a29;
- box-shadow:0 0 25px #d8ad5520;
-}
-
-#board{
- display:block;
- width:100%;
- height:auto;
- border-radius:8px;
- background:#e9e4d5;
-}
-
-.controls{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-top:15px;
-}
-
-.dice-box{
- background:#ffffff08;
- border:1px solid #d8ad5544;
- border-radius:15px;
- padding:12px;
-}
-
-#dice{
- font-size:55px;
- color:var(--gold2);
- height:70px;
- text-shadow:0 0 15px #d8ad5555;
-}
-
-button{
- font-family:inherit;
- cursor:pointer;
- border:0;
- transition:.2s;
-}
-
 .gold-btn{
- background:linear-gradient(135deg,#f6d78d,#bc8734);
- color:#201605;
- padding:12px 18px;
- border-radius:10px;
- font-weight:700;
- width:100%;
+ border:0;border-radius:10px;
+ background:linear-gradient(135deg,#ffe4a0,#c28c37);
+ color:#241708;font-weight:700;padding:12px 15px;
  box-shadow:0 4px 15px #d8ad5530;
 }
-
-.gold-btn:hover{filter:brightness(1.12)}
 .gold-btn:active{transform:scale(.97)}
-
+.gold-btn:disabled{opacity:.45;cursor:not-allowed}
 .secondary{
- background:#24344b;
- color:white;
- border:1px solid #d8ad5555;
- padding:11px;
- border-radius:10px;
- width:100%;
+ background:#263852;color:#fff;border:1px solid #d8ad5560;
+ border-radius:10px;padding:11px 14px
 }
-
-.status{
- color:var(--gold2);
- font-size:13px;
- min-height:24px;
- margin:12px 0;
+.full{width:100%}
+.player-list{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:7px
 }
-
-.info{
- color:#aeb8c9;
- font-size:11px;
- line-height:1.8;
+.player-card{
+ padding:9px 3px;border-radius:11px;
+ border:1px solid #ffffff20;background:#ffffff08;
+ color:#b9c4d6;font-size:10px;transition:.2s
 }
-
-footer{
- padding:18px;
- color:#7d8aa0;
- font-size:10px;
- letter-spacing:1px;
+.player-card.active{
+ border-color:var(--gold);
+ background:#d8ad5520;color:var(--gold2);
+ box-shadow:0 0 14px #d8ad5530
 }
-
-@media(max-width:380px){
- .container{padding:7px}
+.player-dot{
+ display:block;width:15px;height:15px;
+ border-radius:50%;margin:0 auto 5px;
+ box-shadow:inset -3px -3px 4px #0004,0 1px 5px #0005
+}
+.red{background:var(--red)}.green{background:var(--green)}
+.yellow{background:var(--yellow)}.blue{background:var(--blue)}
+.board-shell{
+ padding:8px;border-radius:17px;
+ background:linear-gradient(135deg,#f3d38c,#9c6b2e,#f3d38c);
+ box-shadow:0 12px 32px #0008,0 0 20px #d8ad5530
+}
+.board-inner{background:#eee9dc;padding:3px;border-radius:8px}
+#board{width:100%;height:auto;display:block;touch-action:manipulation}
+.token{cursor:pointer}
+.token:focus{outline:none}
+.controls{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.dice-panel{
+ text-align:center;border:1px solid #d8ad5540;
+ border-radius:13px;background:#ffffff08;padding:10px
+}
+#dice{
+ height:68px;display:flex;align-items:center;
+ justify-content:center;font-size:52px;color:var(--gold2);
+ text-shadow:0 0 16px #e3bd7055
+}
+.dice-label{font-size:10px;color:#aebbd0;margin-bottom:6px}
+#status{
+ color:var(--gold2);font-size:12px;
+ min-height:22px;text-align:center;margin:10px 0
+}
+#hint{color:#aab7ca;font-size:10px;text-align:center;line-height:1.7}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.rules{
+ color:#aebbd0;font-size:10px;line-height:1.9;margin:0;padding-left:17px
+}
+footer{text-align:center;color:#8290a7;font-size:9px;letter-spacing:1px;padding:15px}
+@media(max-width:390px){
+ .app{padding:0 7px 20px}
  .panel{padding:10px}
- .player{font-size:9px}
+ .player-card{font-size:9px}
+ .board-shell{padding:5px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="crown">👑</div>
  <h1>ROYAL LUDO KING</h1>
- <div class="subtitle">THE ROYAL BOARD EXPERIENCE</div>
- <div class="gold-line"></div>
+ <div class="tagline">THE ROYAL BOARD EXPERIENCE</div>
+ <div class="goldline"></div>
 </header>
 
-<main class="container">
+<main class="app">
 
 <section class="panel">
- <div class="players" id="players">
-  <div class="player active" id="p0">
-   <span class="dot red"></span>RED
+ <div class="section-title">♛ GAME SETTINGS</div>
+ <div class="settings">
+  <div>
+   <label for="mode">GAME MODE</label>
+   <select id="mode">
+    <option value="local">Local Multiplayer</option>
+    <option value="computer">VS Computer</option>
+   </select>
   </div>
-  <div class="player" id="p1">
-   <span class="dot green"></span>GREEN
+  <div>
+   <label for="count">NUMBER OF PLAYERS</label>
+   <select id="count">
+    <option value="2">2 Players</option>
+    <option value="3">3 Players</option>
+    <option value="4" selected>4 Players</option>
+   </select>
   </div>
-  <div class="player" id="p2">
-   <span class="dot yellow"></span>YELLOW
-  </div>
-  <div class="player" id="p3">
-   <span class="dot blue"></span>BLUE
-  </div>
+ </div>
+ <button class="gold-btn full" style="margin-top:12px" onclick="newGame()">
+  START NEW GAME
+ </button>
+</section>
+
+<section class="panel">
+ <div class="section-title">♛ PLAYERS</div>
+ <div class="player-list" id="players"></div>
+</section>
+
+<section class="board-shell">
+ <div class="board-inner">
+  <svg id="board" viewBox="0 0 600 600"
+   xmlns="http://www.w3.org/2000/svg"
+   aria-label="Ludo game board"></svg>
  </div>
 </section>
 
-<section class="board-wrap">
- <svg id="board" viewBox="0 0 600 600"
- xmlns="http://www.w3.org/2000/svg"></svg>
-</section>
-
-<section class="panel">
- <div class="status" id="status">
-  Red Player: Roll the dice to start!
- </div>
-
+<section class="panel" style="margin-top:13px">
+ <div id="status">Select game settings and start a game.</div>
  <div class="controls">
-  <div class="dice-box">
+  <div class="dice-panel">
+   <div class="dice-label">ROYAL DICE</div>
    <div id="dice">🎲</div>
-   <button class="gold-btn" id="rollBtn"
-    onclick="rollDice()">ROLL DICE</button>
+   <button id="rollBtn" class="gold-btn full" onclick="rollDice()">
+    ROLL DICE
+   </button>
   </div>
-
-  <div class="dice-box">
-   <div style="color:var(--gold2);font-weight:600;margin:8px">
-    GAME CONTROL
+  <div class="dice-panel">
+   <div class="dice-label">GAME INFORMATION</div>
+   <div style="font-size:22px;margin:12px">👑</div>
+   <div id="turnInfo" style="font-size:11px;color:var(--gold2)">
+    Ready to play
    </div>
-   <button class="secondary" onclick="newGame()">
-    ↻ New Game
-   </button>
-   <br><br>
-   <button class="secondary" onclick="toggleSound()">
-    🔊 Sound: <span id="soundText">ON</span>
-   </button>
+   <div style="font-size:9px;color:#9ba9bd;margin-top:8px">
+    Choose a highlighted token after rolling.
+   </div>
   </div>
  </div>
-
- <p class="info">
-  Roll a six to release a token. After rolling,
-  select a highlighted token to move it.
-  Rolling a six gives another turn.
- </p>
+ <div class="actions">
+  <button class="secondary" onclick="newGame()">↻ Restart Game</button>
+  <button class="secondary" onclick="toggleSound()">🔊 Sound: <span id="soundText">ON</span></button>
+ </div>
+ <div id="hint">Roll a six to bring a token onto the board.</div>
 </section>
 
-<footer>
- ROYAL LUDO KING © 2026<br>
- PREMIUM BOARD GAME EXPERIENCE
-</footer>
+<section class="panel">
+ <div class="section-title">♛ HOW TO PLAY</div>
+ <ul class="rules">
+  <li>Roll a six to release a token from the base.</li>
+  <li>Select one of your highlighted tokens to move.</li>
+  <li>Land on an opponent's token to send it back to base.</li>
+  <li>Safe squares protect tokens from capture.</li>
+  <li>Reach the home area with an exact dice roll.</li>
+  <li>First player to finish all four tokens wins.</li>
+ </ul>
+</section>
 
+<footer>ROYAL LUDO KING © 2026 · PREMIUM BOARD GAME</footer>
 </main>
 
 <script>
-const colors=["#fa464d","#20bd83","#f6c747","#398df6"];
-const names=["Red","Green","Yellow","Blue"];
-const starts=[0,13,26,39];
+const C=["#f14d59","#19b985","#f4c747","#438cf5"];
+const N=["RED","GREEN","YELLOW","BLUE"];
+const START=[0,13,26,39];
+const SAFE=[0,8,13,21,26,34,39,47];
 
-const path=[
-[6,1],[6,2],[6,3],[6,4],[6,5],
-[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
-[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],
-[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
-[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],
-[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
-[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],
-[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
-[7,0],[6,0]
+const PATH=[
+ [6,1],[6,2],[6,3],[6,4],[6,5],
+ [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+ [0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],
+ [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+ [7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],
+ [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+ [14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],
+ [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+ [7,0],[6,0]
 ];
 
-const homes=[
+const LANES=[
  [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
  [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
  [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
  [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
 ];
 
-const bases=[
+const BASES=[
  [[2,2],[4,2],[2,4],[4,4]],
  [[10,2],[12,2],[10,4],[12,4]],
  [[10,10],[12,10],[10,12],[12,12]],
  [[2,10],[4,10],[2,12],[4,12]]
 ];
 
-const safe=[0,8,13,21,26,34,39,47];
+let players=4,mode="local",current=0;
+let tokens=[],dice=0,rolled=false;
+let busy=false,finished=false,sound=true;
+let activeColors=[];
 
-let tokens=[];
-let current=0;
-let dice=0;
-let rolled=false;
-let sound=true;
-let finished=false;
-
-function resetTokens(){
- tokens=names.map(()=>Array.from({length:4},
- ()=>({step:-1})));
+function point(r,c){return {x:c*40+20,y:r*40+20};}
+function rect(r,c,fill,stroke="#a89e8a"){
+ let p=point(r,c);
+ return `<rect x="${p.x-19}" y="${p.y-19}" width="38" height="38"
+ rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
 }
+function baseXY(p,i){return point(...BASES[p][i]);}
 
-function pos(r,c){
- return {x:c*40+20,y:r*40+20};
-}
+function boardBase(){
+ let s=`<rect width="600" height="600" fill="#eee9dc"/>`;
 
-function cell(r,c,fill,stroke="#ffffff"){
- let p=pos(r,c);
- return `<rect x="${p.x-19}" y="${p.y-19}"
- width="38" height="38" rx="3"
- fill="${fill}" stroke="${stroke}"
- stroke-width="1"/>`;
-}
-
-function drawBoard(){
- let s="";
- s+=`<rect width="600" height="600" fill="#e9e4d5"/>`;
-
- // Four home areas
  const zones=[
-  [0,0,"#fa464d"],[0,9,"#20bd83"],
-  [9,9,"#f6c747"],[9,0,"#398df6"]
+  [0,0,240,240,C[0]],[360,0,240,240,C[1]],
+  [360,360,240,240,C[2]],[0,360,240,240,C[3]]
  ];
-
- zones.forEach(([r,c,color])=>{
-  s+=`<rect x="${c*40}" y="${r*40}"
-  width="240" height="240" fill="${color}" opacity=".9"/>`;
-  s+=`<rect x="${c*40+30}" y="${r*40+30}"
-  width="180" height="180" rx="18"
-  fill="#f7f3e9" stroke="${color}" stroke-width="5"/>`;
- });
-
- // Main path
- path.forEach(([r,c],i)=>{
-  let color="#fffdf5";
-  if([0,13,26,39].includes(i)){
-   color=colors[starts.indexOf(i)];
+ zones.forEach(([x,y,w,h,col])=>{
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/>`;
+  s+=`<rect x="${x+30}" y="${y+30}" width="180" height="180"
+   rx="15" fill="#f8f5eb" stroke="${col}" stroke-width="5"/>`;
+  for(let i=0;i<4;i++){
+   let bx=x+65+(i%2)*70,by=y+65+Math.floor(i/2)*70;
+   s+=`<circle cx="${bx}" cy="${by}" r="19"
+    fill="${col}" opacity=".14" stroke="${col}" stroke-width="2"/>`;
   }
-  s+=cell(r,c,color,"#a99e89");
  });
-
- // Home lanes
- homes.forEach((lane,i)=>{
-  lane.forEach(([r,c])=>{
-   s+=cell(r,c,colors[i],"#ffffff");
-  });
+ PATH.forEach(([r,c],i)=>{
+  let color="#fffdf5";
+  if(START.includes(i))color=C[START.indexOf(i)];
+  s+=rect(r,c,color);
  });
-
- // Center
- s+=`<path d="M240 240 L360 240 L300 300 Z" fill="#20bd83"/>
- <path d="M360 240 L360 360 L300 300 Z" fill="#f6c747"/>
- <path d="M360 360 L240 360 L300 300 Z" fill="#398df6"/>
- <path d="M240 360 L240 240 L300 300 Z" fill="#fa464d"/>
- <circle cx="300" cy="300" r="14" fill="#fff"
- stroke="#c79a48" stroke-width="3"/>`;
-
- // Bases
- bases.forEach((group,i)=>{
-  group.forEach(([r,c])=>{
-   let p=pos(r,c);
-   s+=`<circle cx="${p.x}" cy="${p.y}" r="14"
-   fill="${colors[i]}" stroke="#fff" stroke-width="3"/>`;
-  });
+ LANES.forEach((lane,p)=>{
+  lane.forEach(([r,c])=>s+=rect(r,c,C[p],"#fff"));
  });
-
- document.getElementById("board").innerHTML=s;
+ // Centre
+ s+=`<path d="M240 240 L360 240 L300 300 Z" fill="${C[1]}"/>
+ <path d="M360 240 L360 360 L300 300 Z" fill="${C[2]}"/>
+ <path d="M360 360 L240 360 L300 300 Z" fill="${C[3]}"/>
+ <path d="M240 360 L240 240 L300 300 Z" fill="${C[0]}"/>
+ <circle cx="300" cy="300" r="12" fill="#fff"
+ stroke="#b58a43" stroke-width="3"/>`;
+ return s;
 }
 
-function tokenPosition(player,index){
- let t=tokens[player][index];
-
- if(t.step===-1){
-  return pos(...bases[player][index]);
+function tokenPos(p,i){
+ let step=tokens[p][i];
+ if(step===-1)return baseXY(p,i);
+ if(step<=50){
+  return point(...PATH[(START[p]+step)%52]);
  }
-
- if(t.step<52){
-  let n=(starts[player]+t.step)%52;
-  return pos(...path[n]);
- }
-
- return pos(...homes[player][t.step-52]);
+ if(step<=56)return point(...LANES[p][step-51]);
+ return point(300,300);
 }
 
-function drawTokens(){
- let svg=document.getElementById("board");
- let html="";
-
- tokens.forEach((group,p)=>{
-  group.forEach((t,i)=>{
-   let point=tokenPosition(p,i);
-   let selectable=rolled && p===current &&
-     isLegal(p,i);
-
-   html+=`<g onclick="selectToken(${p},${i})"
-    style="cursor:pointer">
-    ${selectable?`<circle cx="${point.x}" cy="${point.y}"
-    r="17" fill="none" stroke="#d8ad55"
-    stroke-width="4"/>`:""}
-    <circle cx="${point.x}" cy="${point.y}"
-    r="11" fill="${colors[p]}"
-    stroke="#ffffff" stroke-width="3"/>
-    <text x="${point.x}" y="${point.y+4}"
-    text-anchor="middle" font-size="10"
-    font-weight="bold" fill="#fff">${i+1}</text>
-    </g>`;
-  });
- });
-
- svg.innerHTML+=html;
-}
-
-function isLegal(p,i){
- let step=tokens[p][i].step;
+function legal(p,i){
+ let step=tokens[p][i];
  if(step===57)return false;
  if(step===-1)return dice===6;
  return step+dice<=57;
 }
 
-function rollDice(){
- if(rolled||finished)return;
-
- dice=Math.floor(Math.random()*6)+1;
- document.getElementById("dice").textContent=
- ["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
-
- rolled=true;
-
- let legal=tokens[current].some((t,i)=>isLegal(current,i));
-
- if(!legal){
-  document.getElementById("status").textContent=
-   names[current]+" has no available move.";
-  setTimeout(nextTurn,1100);
-  return;
- }
-
- document.getElementById("status").textContent=
-  names[current]+" rolled "+dice+
-  (dice===6?"! Choose a token.":"! Select a token.");
-
- drawTokens();
+function render(){
+ let s=boardBase();
+ // Highlight safe cells
+ SAFE.forEach(i=>{
+  let [r,c]=PATH[i],p=point(r,c);
+  s+=`<circle cx="${p.x}" cy="${p.y}" r="5"
+   fill="#b58a43" opacity=".9"/>`;
+ });
+ // Tokens
+ tokens.forEach((group,p)=>{
+  group.forEach((step,i)=>{
+   let q=tokenPos(p,i);
+   let movable=rolled&&p===current&&legal(p,i);
+   s+=`<g class="token" data-p="${p}" data-i="${i}">
+    ${movable?`<circle cx="${q.x}" cy="${q.y}" r="17"
+     fill="none" stroke="#d5a64e" stroke-width="4">
+     <animate attributeName="r" values="15;19;15" dur="1s" repeatCount="indefinite"/>
+     </circle>`:""}
+    <circle cx="${q.x+2}" cy="${q.y+3}" r="12" fill="#0005"/>
+    <circle cx="${q.x}" cy="${q.y}" r="11"
+     fill="${C[p]}" stroke="#fff" stroke-width="2.5"/>
+    <circle cx="${q.x-3}" cy="${q.y-4}" r="3" fill="#ffffff90"/>
+    <text x="${q.x}" y="${q.y+4}" font-size="9"
+     font-weight="bold" text-anchor="middle" fill="#fff">${i+1}</text>
+   </g>`;
+  });
+ });
+ document.getElementById("board").innerHTML=s;
 }
 
-function selectToken(p,i){
- if(!rolled||p!==current||!isLegal(p,i))return;
+function renderPlayers(){
+ let html="";
+ activeColors.forEach((p)=>{
+  let active=p===current;
+  html+=`<div class="player-card ${active?"active":""}">
+   <span class="player-dot" style="background:${C[p]}"></span>
+   ${N[p]} ${mode==="computer"&&p!==0?"🤖":""}
+   <div style="font-size:9px;margin-top:3px">
+    ${tokens[p].filter(x=>x===57).length}/4 HOME
+   </div>
+  </div>`;
+ });
+ document.getElementById("players").innerHTML=html;
+}
 
- let t=tokens[p][i];
+function message(txt){document.getElementById("status").textContent=txt;}
+function update(){
+ render();renderPlayers();
+ let p=activeColors[current];
+ document.getElementById("turnInfo").textContent=N[p]+
+  (mode==="computer"&&p!==0?" · COMPUTER":" · YOUR TURN");
+ document.getElementById("rollBtn").disabled=rolled||busy||finished;
+}
 
- if(t.step===-1){
-  t.step=0;
- }else{
-  t.step+=dice;
+function newGame(){
+ mode=document.getElementById("mode").value;
+ players=Number(document.getElementById("count").value);
+ activeColors=mode==="computer"?[0,1,2,3].slice(0,players):[0,1,2,3].slice(0,players);
+ tokens=activeColors.map(()=>[-1,-1,-1,-1]);
+ current=0;dice=0;rolled=false;busy=false;finished=false;
+ document.getElementById("dice").textContent="🎲";
+ document.getElementById("hint").textContent=
+  mode==="computer"?"You are RED. Computer players are shown with 🤖.":"Pass the device to the next player after each turn.";
+ message("New game started! RED player, roll the dice.");
+ update();
+}
+
+function beep(){
+ if(!sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  o.frequency.value=520;g.gain.value=.035;
+  o.start();o.stop(ctx.currentTime+.12);
+  o.onended=()=>ctx.close();
+ }catch(e){}
+}
+
+function rollDice(){
+ if(rolled||busy||finished)return;
+ dice=Math.floor(Math.random()*6)+1;
+ rolled=true;
+ document.getElementById("dice").textContent=
+  ["","⚀","⚁","⚂","⚃","⚄","⚅"][dice];
+ beep();
+ let p=activeColors[current];
+ let moves=tokens[current].map((_,i)=>i).filter(i=>legal(current,i));
+ if(moves.length===0){
+  rolled=false;
+  message(N[p]+" has no legal move.");
+  update();
+  setTimeout(nextTurn,900);
+  return;
  }
+ message(N[p]+" rolled "+dice+". Select a highlighted token.");
+ update();
+ if(mode==="computer"&&current!==0){
+  busy=true;update();
+  setTimeout(()=>chooseComputerMove(moves),800);
+ }
+}
 
- // Capture opponent tokens
- if(t.step<52){
-  let global=(starts[p]+t.step)%52;
+function chooseComputerMove(moves){
+ if(!rolled||finished)return;
+ let p=activeColors[current];
+ let choice=moves.find(i=>{
+  let step=tokens[current][i];
+  if(step===-1)return false;
+  let target=(START[p]+step+dice)%52;
+  return !SAFE.includes(target)&&canCapture(p,target);
+ });
+ if(choice===undefined)choice=moves.find(i=>tokens[current][i]===-1);
+ if(choice===undefined)choice=moves.find(i=>tokens[current][i]+dice===57);
+ if(choice===undefined)choice=moves[0];
+ busy=false;
+ moveToken(current,choice);
+}
 
-  if(!safe.includes(global)){
-   tokens.forEach((group,other)=>{
+function canCapture(p,target){
+ return activeColors.some((other,idx)=>{
+  if(other===p)return false;
+  return tokens[idx].some(step=>step>=0&&step<=50&&
+   (START[other]+step)%52===target);
+ });
+}
+
+function moveToken(p,i){
+ if(!rolled||p!==current||!legal(p,i)||finished)return;
+ let old=tokens[p][i];
+ tokens[p][i]=old===-1?0:old+dice;
+ let captured=0;
+
+ if(tokens[p][i]<=50){
+  let target=(START[p]+tokens[p][i])%52;
+  if(!SAFE.includes(target)){
+   tokens.forEach((group,idx)=>{
+    let other=activeColors[idx];
     if(other===p)return;
-    group.forEach(enemy=>{
-     if(enemy.step>=0&&enemy.step<52){
-      let enemyPos=(starts[other]+enemy.step)%52;
-      if(enemyPos===global)enemy.step=-1;
+    group.forEach((step,j)=>{
+     if(step>=0&&step<=50&&
+       (START[other]+step)%52===target){
+       tokens[idx][j]=-1;captured++;
      }
     });
    });
   }
  }
+ let six=dice===6;
+ let reached=tokens[p][i]===57;
+ dice=0;rolled=false;busy=false;
 
- if(t.step===57){
-  document.getElementById("status").textContent=
-   names[p]+" token reached HOME!";
- }
-
- if(tokens[p].every(x=>x.step===57)){
+ if(tokens[p].every(x=>x===57)){
   finished=true;
-  document.getElementById("status").textContent=
-   "👑 "+names[p]+" PLAYER WINS! 👑";
-  document.getElementById("rollBtn").disabled=true;
-  drawTokens();
+  document.getElementById("dice").textContent="👑";
+  message("👑 "+N[p]+" WINS! ROYAL CHAMPION!");
+  update();
   return;
  }
+ if(captured)message("Amazing! "+N[p]+" captured "+captured+" token(s)!");
+ else if(reached)message("A token reached HOME!");
+ else message(N[p]+" moved a token.");
 
- let extra=dice===6;
- rolled=false;
- dice=0;
-
- if(!extra)nextTurn();
- else document.getElementById("status").textContent=
-  names[p]+" gets another turn!";
-
- drawTokens();
+ update();
+ if(!six){
+  setTimeout(nextTurn,700);
+ }else{
+  message(N[p]+" rolled a SIX! Play again.");
+  setTimeout(computerTurn,650);
+ }
 }
 
 function nextTurn(){
- rolled=false;
- dice=0;
- current=(current+1)%4;
+ if(finished)return;
+ current=(current+1)%players;
+ rolled=false;dice=0;busy=false;
  document.getElementById("dice").textContent="🎲";
- updatePlayers();
- drawTokens();
+ let p=activeColors[current];
+ message(N[p]+(mode==="computer"&&current!==0?" computer's turn.":" player, roll the dice!"));
+ update();
+ computerTurn();
+}
 
- if(!finished){
-  document.getElementById("status").textContent=
-   names[current]+" Player: Roll the dice!";
+function computerTurn(){
+ if(mode==="computer"&&current!==0&&!finished&&!rolled){
+  busy=true;update();
+  setTimeout(()=>{
+   busy=false;rollDice();
+  },650);
  }
 }
 
-function updatePlayers(){
- names.forEach((n,i)=>{
-  document.getElementById("p"+i)
-   .classList.toggle("active",i===current);
- });
-}
-
-function newGame(){
- resetTokens();
- current=0;
- dice=0;
- rolled=false;
- finished=false;
- document.getElementById("rollBtn").disabled=false;
- document.getElementById("dice").textContent="🎲";
- document.getElementById("status").textContent=
-  "Red Player: Roll the dice to start!";
- updatePlayers();
- drawBoard();
- drawTokens();
-}
+document.getElementById("board").addEventListener("click",e=>{
+ let t=e.target.closest("[data-p]");
+ if(!t)return;
+ let p=Number(t.dataset.p),i=Number(t.dataset.i);
+ if(mode==="computer"&&p!==0)return;
+ moveToken(p,i);
+});
 
 function toggleSound(){
  sound=!sound;
- document.getElementById("soundText").textContent=
- sound?"ON":"OFF";
+ document.getElementById("soundText").textContent=sound?"ON":"OFF";
 }
 
-resetTokens();
-drawBoard();
-drawTokens();
-updatePlayers();
-</script>
+document.getElementById("mode").addEventListener("change",()=>{
+ let computer=document.getElementById("mode").value==="computer";
+ document.getElementById("count").innerHTML=
+  computer?
+  '<option value="2">1 Human + 1 Computer</option><option value="3">1 Human + 2 Computers</option><option value="4" selected>1 Human + 3 Computers</option>':
+  '<option value="2">2 Players</option><option value="3">3 Players</option><option value="4" selected>4 Players</option>';
+});
 
+newGame();
+</script>
 </body>
 </html>
